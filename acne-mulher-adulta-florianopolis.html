@@ -180,7 +180,7 @@ image: /assets/img/acne/carolina.webp
             Fazer o diagnóstico rápido
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
-          <a class="btn btn--ghost" href="#agendar">Agendar consulta</a>
+          <a class="btn btn--ghost" href="#agendar">Agendar consulta dermatológica</a>
         </div>
         <dl class="lp-meta">
           <div>
@@ -238,18 +238,18 @@ image: /assets/img/acne/carolina.webp
       <aside class="info-sidebar lp-index" aria-label="Temas sobre acne da mulher adulta">
         <div class="info-sidebar__intro">
           <span class="info-eyebrow">Guia · 9 temas</span>
-          <p>Escolha um tema. Cada um tem leitura de poucos minutos.</p>
+          <p>No computador, role a página ou use o índice. No celular, toque para abrir cada tema.</p>
         </div>
         <ol class="info-tab-list">
-          <li><a class="info-tab-link" href="#por-que-continuo-tendo-acne-depois-dos-30-anos"><span><em class="lp-num">01</em>Acne depois dos 30</span></a></li>
-          <li><a class="info-tab-link" href="#acne-na-mandibula-e-no-queixo-e-sempre-hormonal"><span><em class="lp-num">02</em>Queixo e mandíbula</span></a></li>
-          <li><a class="info-tab-link" href="#por-que-a-acne-aparece-apos-suspender-o-anticoncepcional"><span><em class="lp-num">03</em>Após o anticoncepcional</span></a></li>
-          <li><a class="info-tab-link" href="#quando-a-acne-precisa-de-investigacao-hormonal"><span><em class="lp-num">04</em>Investigação hormonal</span></a></li>
-          <li><a class="info-tab-link" href="#espironolactona-e-isotretinoina-no-tratamento-da-acne-adulta"><span><em class="lp-num">05</em>Espironolactona e isotretinoína</span></a></li>
-          <li><a class="info-tab-link" href="#qual-e-a-rotina-de-skincare-ideal-para-quem-tem-acne"><span><em class="lp-num">06</em>Rotina de skincare</span></a></li>
-          <li><a class="info-tab-link" href="#como-tratar-manchas-e-cicatrizes-de-acne"><span><em class="lp-num">07</em>Manchas e cicatrizes</span></a></li>
-          <li><a class="info-tab-link" href="#como-funciona-a-consulta-dermatologica-para-acne-adulta"><span><em class="lp-num">08</em>A consulta</span></a></li>
-          <li><a class="info-tab-link" href="#agendamento-de-consulta-dermatologica-para-acne-adulta-em-florianopolis"><span><em class="lp-num">09</em>Agendamento</span></a></li>
+          <li><a class="info-tab-link" href="#por-que-continuo-tendo-acne-depois-dos-30-anos"><span><em class="lp-num">01</em>Por que continuo tendo acne depois dos 30 anos?</span></a></li>
+          <li><a class="info-tab-link" href="#acne-na-mandibula-e-no-queixo-e-sempre-hormonal"><span><em class="lp-num">02</em>Acne na mandíbula e no queixo: é sempre hormonal?</span></a></li>
+          <li><a class="info-tab-link" href="#por-que-a-acne-aparece-apos-suspender-o-anticoncepcional"><span><em class="lp-num">03</em>Por que a acne aparece após suspender o anticoncepcional?</span></a></li>
+          <li><a class="info-tab-link" href="#quando-a-acne-precisa-de-investigacao-hormonal"><span><em class="lp-num">04</em>Quando a acne precisa de investigação hormonal?</span></a></li>
+          <li><a class="info-tab-link" href="#espironolactona-e-isotretinoina-no-tratamento-da-acne-adulta"><span><em class="lp-num">05</em>Espironolactona e isotretinoína no tratamento da acne adulta</span></a></li>
+          <li><a class="info-tab-link" href="#qual-e-a-rotina-de-skincare-ideal-para-quem-tem-acne"><span><em class="lp-num">06</em>Qual é a rotina de skincare ideal para quem tem acne?</span></a></li>
+          <li><a class="info-tab-link" href="#como-tratar-manchas-e-cicatrizes-de-acne"><span><em class="lp-num">07</em>Como tratar manchas e cicatrizes de acne?</span></a></li>
+          <li><a class="info-tab-link" href="#como-funciona-a-consulta-dermatologica-para-acne-adulta"><span><em class="lp-num">08</em>Como funciona a consulta dermatológica para acne adulta?</span></a></li>
+          <li><a class="info-tab-link" href="#agendamento-de-consulta-dermatologica-para-acne-adulta-em-florianopolis"><span><em class="lp-num">09</em>Agendamento de consulta dermatológica para acne adulta em Florianópolis</span></a></li>
         </ol>
       </aside>
 
@@ -851,89 +851,157 @@ image: /assets/img/acne/carolina.webp
 </section>
 
 <script>
-/* Guia: índice lateral no computador, sanfona no celular (mesmo padrão de /informacoes/) */
+/* Guia: no computador todos os temas visíveis + índice com scroll-spy; no celular, sanfona com hidden="until-found" */
 (function () {
   var cards = [].slice.call(document.querySelectorAll('.lp-topic'));
   if (!cards.length) return;
   var links = [].slice.call(document.querySelectorAll('.lp-index a'));
-  var layout = document.querySelector('.lp-guide__layout');
   var mq = window.matchMedia('(min-width: 900px)');
   var behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   var active = null;
+  var spyPaused = false;
+  var spyObserver = null;
 
   function indexOf(id) { for (var i = 0; i < cards.length; i++) if (cards[i].id === id) return i; return -1; }
   function setHash(i) {
     if (!history.replaceState) return;
     history.replaceState(null, '', i === null ? location.pathname + location.search : '#' + cards[i].id);
   }
-  function apply() {
-    cards.forEach(function (c, i) {
-      var on = i === active;
-      var body = c.querySelector('.info-card-body');
-      var head = c.querySelector('.info-card-header');
-      var action = c.querySelector('.info-card-action');
-      if (mq.matches) {
-        c.hidden = !on;
-        body.hidden = false;
-        c.classList.toggle('is-active', on);
-      } else {
-        c.hidden = false;
-        body.hidden = !on;
-        c.classList.remove('is-active');
-        c.classList.toggle('is-expanded', on);
-        head.setAttribute('aria-expanded', on ? 'true' : 'false');
-        if (action) action.textContent = on ? 'Fechar tema' : 'Ler tema';
-      }
-    });
+  function syncLinks() {
     links.forEach(function (l, i) {
       l.classList.toggle('is-active', i === active);
       l.setAttribute('aria-current', i === active ? 'true' : 'false');
     });
   }
-  function open(i, scroll) {
+  function setBodyCollapsed(body, collapsed) {
+    if (!body) return;
+    if (collapsed) body.setAttribute('hidden', 'until-found');
+    else body.removeAttribute('hidden');
+  }
+  function scrollToCard(i, smooth) {
+    cards[i].scrollIntoView({ behavior: smooth ? behavior : 'auto', block: 'start' });
+  }
+  function applyMobile() {
+    cards.forEach(function (c, i) {
+      var on = i === active;
+      var body = c.querySelector('.info-card-body');
+      var head = c.querySelector('.info-card-header');
+      var action = c.querySelector('.info-card-action');
+      c.removeAttribute('hidden');
+      setBodyCollapsed(body, !on);
+      c.classList.remove('is-active');
+      c.classList.toggle('is-expanded', on);
+      head.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (action) action.textContent = on ? 'Fechar tema' : 'Ler tema';
+    });
+    syncLinks();
+  }
+  function applyDesktop() {
+    cards.forEach(function (c) {
+      c.removeAttribute('hidden');
+      var body = c.querySelector('.info-card-body');
+      if (body) body.removeAttribute('hidden');
+      c.classList.remove('is-expanded');
+    });
+    syncLinks();
+  }
+  function openMobile(i, scroll) {
     active = i;
-    apply();
+    applyMobile();
     setHash(i);
-    if (!scroll) return;
-    if (mq.matches) { if (layout.getBoundingClientRect().top < 0) layout.scrollIntoView({ behavior: behavior, block: 'start' }); }
-    else cards[i].scrollIntoView({ behavior: behavior, block: 'start' });
+    if (scroll) scrollToCard(i, true);
+  }
+  function closeMobile() {
+    active = null;
+    applyMobile();
+    setHash(null);
+  }
+  function focusCard(i, scroll, pauseSpy) {
+    if (pauseSpy) spyPaused = true;
+    active = i;
+    if (mq.matches) {
+      applyDesktop();
+      setHash(i);
+      if (scroll) scrollToCard(i, true);
+      if (pauseSpy) setTimeout(function () { spyPaused = false; }, 900);
+    } else {
+      openMobile(i, scroll);
+      spyPaused = false;
+    }
+  }
+  function teardownSpy() {
+    if (spyObserver) { spyObserver.disconnect(); spyObserver = null; }
+  }
+  function setupSpy() {
+    teardownSpy();
+    if (!mq.matches) return;
+    var ratios = new Array(cards.length);
+    for (var r = 0; r < ratios.length; r++) ratios[r] = 0;
+    spyObserver = new IntersectionObserver(function (entries) {
+      if (spyPaused) return;
+      entries.forEach(function (entry) {
+        var idx = cards.indexOf(entry.target);
+        if (idx > -1) ratios[idx] = entry.isIntersecting ? entry.intersectionRatio : 0;
+      });
+      var best = -1, bestRatio = 0;
+      for (var j = 0; j < ratios.length; j++) {
+        if (ratios[j] > bestRatio) { bestRatio = ratios[j]; best = j; }
+      }
+      if (best > -1 && bestRatio > 0 && active !== best) {
+        active = best;
+        syncLinks();
+        setHash(best);
+      }
+    }, { root: null, rootMargin: '-18% 0px -50% 0px', threshold: [0, 0.1, 0.2, 0.35, 0.5, 0.75] });
+    cards.forEach(function (c) { spyObserver.observe(c); });
   }
 
   links.forEach(function (l, i) {
-    l.addEventListener('click', function (e) { e.preventDefault(); open(i, true); });
+    l.addEventListener('click', function (e) {
+      e.preventDefault();
+      focusCard(i, true, mq.matches);
+    });
   });
   cards.forEach(function (c, i) {
     c.querySelector('.info-card-header').addEventListener('click', function () {
       if (mq.matches) return;
-      if (active === i) { active = null; apply(); setHash(null); } else open(i, true);
+      if (active === i) closeMobile();
+      else openMobile(i, true);
     });
   });
   [].forEach.call(document.querySelectorAll('.lp-topic-nav a[data-goto]'), function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      var i = +a.getAttribute('data-goto');
-      open(i, false);
-      (mq.matches ? layout : cards[i]).scrollIntoView({ behavior: behavior, block: 'start' });
+      focusCard(+a.getAttribute('data-goto'), true, mq.matches);
     });
   });
   mq.addEventListener('change', function () {
     if (mq.matches && active === null) active = 0;
-    apply();
+    if (mq.matches) applyDesktop();
+    else applyMobile();
+    setupSpy();
   });
   window.addEventListener('hashchange', function () {
     var i = indexOf(decodeURIComponent(location.hash.slice(1)));
-    if (i > -1) open(i, true);
+    if (i > -1) focusCard(i, true, mq.matches);
   });
 
   var start = indexOf(decodeURIComponent(location.hash.slice(1)));
-  active = start > -1 ? start : (mq.matches ? 0 : null);
-  apply();
-  if (start > -1) (mq.matches ? layout : cards[start]).scrollIntoView({ block: 'start' });
+  if (mq.matches) {
+    active = start > -1 ? start : 0;
+    applyDesktop();
+    setupSpy();
+    if (start > -1) requestAnimationFrame(function () { scrollToCard(start, false); });
+  } else {
+    active = start > -1 ? start : null;
+    applyMobile();
+    if (start > -1) scrollToCard(start, false);
+  }
 })();
 </script>
 
 <!-- =========================  DIAGNÓSTICO RÁPIDO  ========================= -->
-<section class="section lp-quiz">
+<section class="section lp-quiz" id="diagnostico-rapido">
   <div class="container">
     {% include quiz-acne-cta.html guide=false %}
   </div>
@@ -1013,7 +1081,7 @@ image: /assets/img/acne/carolina.webp
             {{ c.phone }}
           </p>
           <a class="btn btn--primary" data-unit="{{ c.district }}" data-origin="pagina" href="https://wa.me/{{ c.phone_e164 }}?text={{ lp_msg | strip | uri_escape }}" target="_blank" rel="noopener">
-            Agendar pelo WhatsApp
+            Agendar consulta dermatológica
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>

@@ -1,5 +1,7 @@
 ---
+layout: default
 title: "Acne da Mulher Adulta"
+canonical_url: https://carolduartedermato.com.br/acne-mulher-adulta-florianopolis/
 category: "Clínica"
 image: "/assets/img/acnem-1.jpg"
 inline_image: "/assets/img/acnem-2.jpg"
@@ -13,6 +15,11 @@ summary: "Entenda as causas, características clínicas e as abordagens terapêu
 slug: "acne-mulher-adulta"
 order: 10
 ---
+
+<aside class="lp-article-callout" role="note">
+  <p><strong>Guia completo em Florianópolis</strong></p>
+  <p>Para uma leitura mais detalhada, com 9 temas e <a href="/acne-mulher-adulta-florianopolis/">diagnóstico rápido interativo</a>, veja a página <a href="/acne-mulher-adulta-florianopolis/">Acne da mulher adulta em Florianópolis</a>.</p>
+</aside>
 
 A acne da mulher adulta afeta entre 20% e 40% das mulheres acima dos 25 anos. Pode ser:
 * **Persistente:** iniciada na adolescência e que continua na vida adulta.

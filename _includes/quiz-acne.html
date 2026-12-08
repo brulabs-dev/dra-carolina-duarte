@@ -2,15 +2,17 @@
 <!-- =========================  DIAGNÓSTICO RÁPIDO (modal)  ========================= -->
 <div class="dq" id="dq" role="dialog" aria-modal="true" aria-labelledby="dq-title" hidden>
   <div class="dq-card">
-    <div class="dq-head">
-      <button type="button" class="dq-icon is-hidden" id="dq-back" data-dq="back" aria-label="Voltar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
-      <h2 class="dq-title" id="dq-title">Diagnóstico rápido</h2>
-      <div class="dq-head__end">
-        <button type="button" class="dq-icon is-hidden" id="dq-restart" data-dq="restart" aria-label="Refazer o diagnóstico" title="Refazer"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8.3"/><path d="M3 3v5.3h5.3"/></svg></button>
-        <button type="button" class="dq-icon" data-dq="close" aria-label="Fechar o diagnóstico rápido"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="dq-chrome">
+      <div class="dq-head">
+        <button type="button" class="dq-icon is-hidden" id="dq-back" data-dq="back" aria-label="Voltar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+        <h2 class="dq-title" id="dq-title">Diagnóstico rápido</h2>
+        <div class="dq-head__end">
+          <button type="button" class="dq-icon is-hidden" id="dq-restart" data-dq="restart" aria-label="Refazer o diagnóstico" title="Refazer"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8.3"/><path d="M3 3v5.3h5.3"/></svg></button>
+          <button type="button" class="dq-icon" data-dq="close" aria-label="Fechar o diagnóstico rápido"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
       </div>
+      <div class="dq-dots" id="dq-dots" aria-hidden="true"></div>
     </div>
-    <div class="dq-dots" id="dq-dots" aria-hidden="true"></div>
     <div class="dq-body" id="dq-body">
 
       <div class="dq-screen" data-screen="intro">
@@ -39,22 +41,27 @@
         <div class="dq-actions"><button type="button" class="btn btn--primary" data-dq="continue" id="dq-continue">Próxima pergunta →</button></div>
       </div>
 
-      <div class="dq-screen" data-screen="final" hidden>
+      <div class="dq-screen dq-screen--final" data-screen="final" hidden>
         <p class="dq-lead" tabindex="-1" data-autofocus>Obrigada por responder!</p>
-        <div id="dq-summary"></div>
-        <p>A acne tem tratamento e pode ser controlada com um plano feito para você. Na consulta, a Dra. Carolina Duarte avalia a história da sua pele e mostra as possibilidades de tratamento. Você não precisa esperar a acne ficar grave para procurar ajuda.</p>
-        <p class="dq-cta-label">Agende sua consulta pelo WhatsApp. Escolha a unidade:</p>
-        <div class="dq-units">
-          {% for c in site.clinics %}
-          {% capture dq_msg %}Olá! Fiz o diagnóstico rápido sobre acne da mulher adulta no site da Dra. Carolina Duarte e gostaria de agendar uma consulta na unidade {{ c.district }} ({{ c.name }}). Quais são os horários disponíveis?{% endcapture %}
-          <a class="dq-unit" data-unit="{{ c.district }}" data-origin="quiz" target="_blank" rel="noopener" href="https://wa.me/{{ c.phone_e164 }}?text={{ dq_msg | strip | uri_escape }}">
-            <span>{{ c.district }}</span>
-            <small>{{ c.name }} · {{ c.phone }}</small>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          {% endfor %}
+        <div class="dq-final__cta">
+          <h3 class="dq-cta-heading">Agende sua consulta dermatológica em Florianópolis pelo WhatsApp</h3>
+          <p class="dq-cta-label">Escolha a unidade:</p>
+          <div class="dq-units">
+            {% for c in site.clinics %}
+            {% capture dq_msg %}Olá! Fiz o diagnóstico rápido sobre acne da mulher adulta no site da Dra. Carolina Duarte e gostaria de agendar uma consulta na unidade {{ c.district }} ({{ c.name }}). Quais são os horários disponíveis?{% endcapture %}
+            <a class="dq-unit" data-unit="{{ c.district }}" data-origin="quiz" target="_blank" rel="noopener" href="https://wa.me/{{ c.phone_e164 }}?text={{ dq_msg | strip | uri_escape }}">
+              <span>{{ c.district }}</span>
+              <small>{{ c.name }} · {{ c.phone }}</small>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            {% endfor %}
+          </div>
         </div>
-        <p class="dq-note">Este diagnóstico rápido é apenas informativo e não substitui uma consulta médica.</p>
+        <div class="dq-final__body">
+          <div id="dq-summary"></div>
+          <p>A acne tem tratamento e pode ser controlada com um plano feito para você. Na consulta, a Dra. Carolina Duarte avalia a história da sua pele e mostra as possibilidades de tratamento. Você não precisa esperar a acne ficar grave para procurar ajuda.</p>
+          <p class="dq-note">Este diagnóstico rápido é apenas informativo e não substitui uma consulta médica.</p>
+        </div>
       </div>
 
     </div>
