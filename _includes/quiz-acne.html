@@ -1,0 +1,265 @@
+{%- comment -%} Diagnóstico rápido (quiz de acne). Incluir uma vez por página; qualquer botão com a classe js-dq-open abre o modal. {%- endcomment -%}
+<!-- =========================  DIAGNÓSTICO RÁPIDO (modal)  ========================= -->
+<div class="dq" id="dq" role="dialog" aria-modal="true" aria-labelledby="dq-title" hidden>
+  <div class="dq-card">
+    <div class="dq-head">
+      <button type="button" class="dq-icon is-hidden" id="dq-back" data-dq="back" aria-label="Voltar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+      <h2 class="dq-title" id="dq-title">Diagnóstico rápido</h2>
+      <div class="dq-head__end">
+        <button type="button" class="dq-icon is-hidden" id="dq-restart" data-dq="restart" aria-label="Refazer o diagnóstico" title="Refazer"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8.3"/><path d="M3 3v5.3h5.3"/></svg></button>
+        <button type="button" class="dq-icon" data-dq="close" aria-label="Fechar o diagnóstico rápido"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+    </div>
+    <div class="dq-dots" id="dq-dots" aria-hidden="true"></div>
+    <div class="dq-body" id="dq-body">
+
+      <div class="dq-screen" data-screen="intro">
+        <p class="dq-lead" tabindex="-1" data-autofocus>Acne da mulher adulta: <em>veja o que se aplica a você.</em></p>
+        <p>São 7 perguntas rápidas sobre a sua pele. Responda "Sim" ou "Não". Quando a resposta for "Sim", você verá uma explicação curta sobre aquele ponto.</p>
+        <ul class="dq-meta"><li>7 perguntas</li><li>Menos de 1 minuto</li><li>Sem cadastro</li></ul>
+        <div class="dq-actions"><button type="button" class="btn btn--primary" data-dq="start">Começar</button></div>
+        <p class="dq-note">Este diagnóstico rápido é apenas informativo e não substitui uma consulta médica.</p>
+      </div>
+
+      <div class="dq-screen" data-screen="q" hidden>
+        <p class="dq-count" id="dq-count"></p>
+        <p class="dq-question" id="dq-question" tabindex="-1" data-autofocus></p>
+        <div class="dq-choices">
+          <button type="button" class="dq-choice" data-dq="sim"><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Sim</button>
+          <button type="button" class="dq-choice" data-dq="nao"><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></span>Não</button>
+        </div>
+        <p class="dq-kbd">Atalhos: <kbd>S</kbd> sim · <kbd>N</kbd> não</p>
+      </div>
+
+      <div class="dq-screen" data-screen="exp" hidden>
+        <p class="dq-count" id="dq-exp-count"></p>
+        <p class="dq-question" id="dq-exp-question"></p>
+        <p class="dq-answer-tag"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Você respondeu "Sim"</p>
+        <div class="dq-explanation" id="dq-explanation" tabindex="-1" data-autofocus></div>
+        <div class="dq-actions"><button type="button" class="btn btn--primary" data-dq="continue" id="dq-continue">Próxima pergunta →</button></div>
+      </div>
+
+      <div class="dq-screen" data-screen="final" hidden>
+        <p class="dq-lead" tabindex="-1" data-autofocus>Obrigada por responder!</p>
+        <div id="dq-summary"></div>
+        <p>A acne tem tratamento e pode ser controlada com um plano feito para você. Na consulta, a Dra. Carolina Duarte avalia a história da sua pele e mostra as possibilidades de tratamento. Você não precisa esperar a acne ficar grave para procurar ajuda.</p>
+        <p class="dq-cta-label">Agende sua consulta pelo WhatsApp. Escolha a unidade:</p>
+        <div class="dq-units">
+          {% for c in site.clinics %}
+          {% capture dq_msg %}Olá! Fiz o diagnóstico rápido sobre acne da mulher adulta no site da Dra. Carolina Duarte e gostaria de agendar uma consulta na unidade {{ c.district }} ({{ c.name }}). Quais são os horários disponíveis?{% endcapture %}
+          <a class="dq-unit" data-unit="{{ c.district }}" data-origin="quiz" target="_blank" rel="noopener" href="https://wa.me/{{ c.phone_e164 }}?text={{ dq_msg | strip | uri_escape }}">
+            <span>{{ c.district }}</span>
+            <small>{{ c.name }} · {{ c.phone }}</small>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          {% endfor %}
+        </div>
+        <p class="dq-note">Este diagnóstico rápido é apenas informativo e não substitui uma consulta médica.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<template id="dq-data">
+    <ol>
+      <li data-q="Você tem acne depois dos 25 anos, seja desde a adolescência, seja de forma nova na vida adulta?" data-resumo="Acne depois dos 25 anos">
+        <p>Isso é o que chamamos de acne da mulher adulta. Ela pode continuar desde a adolescência, voltar depois de um período de melhora ou aparecer pela primeira vez na vida adulta. Ter acne nessa fase não significa que você esteja cuidando mal da sua pele.</p>
+      </li>
+      <li data-q="Suas espinhas aparecem mais no queixo, na mandíbula ou no pescoço, ou pioram nos dias antes da menstruação?" data-resumo="Espinhas no queixo, na mandíbula ou no pescoço, ou piora antes da menstruação">
+        <p>Esse padrão é comum na acne da mulher adulta, e as lesões podem ser profundas e doloridas. Mas só o lugar onde as espinhas aparecem não mostra que haja uma alteração hormonal. Muitas mulheres com acne têm exames hormonais normais. Nesses casos, a pele pode simplesmente ser mais sensível aos hormônios.</p>
+      </li>
+      <li data-q="Sua acne apareceu ou piorou depois que você parou de tomar anticoncepcional?" data-resumo="Acne depois de parar o anticoncepcional">
+        <p>Alguns anticoncepcionais hormonais combinados ajudam a controlar a oleosidade e a acne. Quando você para de tomá-los, esse efeito acaba e a oleosidade, os cravos e as espinhas podem voltar. Isso não quer dizer necessariamente que exista uma doença hormonal nem que você precise voltar ao anticoncepcional: existem outras opções de tratamento.</p>
+      </li>
+      <li data-q="Além da acne, você tem ciclos menstruais irregulares, aumento de pelos (como no queixo, no peito ou na barriga), queda ou afinamento do cabelo, ou dificuldade para engravidar?" data-resumo="Outros sinais que merecem atenção (ciclo, pelos, cabelo ou dificuldade para engravidar)">
+        <p>Esses sinais merecem atenção. Junto com a sua história, eles ajudam a decidir na consulta se vale investigar condições como a síndrome dos ovários policísticos (SOP) ou outras alterações hormonais. Só a acne, por si só, não define esse diagnóstico.</p>
+      </li>
+      <li data-q="Sua acne é persistente ou difícil de controlar, mesmo com tratamentos que você já tentou?" data-resumo="Acne persistente ou difícil de controlar">
+        <p>Acne persistente também merece atenção, e você não precisa esperar que ela fique grave para buscar ajuda. Hoje existem diferentes opções de tratamento, tópicas e orais, que podem ser usadas sozinhas ou combinadas. A escolha depende de cada caso e é feita junto com a dermatologista.</p>
+      </li>
+      <li data-q="Sua rotina de skincare ficou longa ou sua pele fica irritada com tantos produtos?" data-resumo="Rotina de skincare longa ou pele irritada">
+        <p>Limpeza demais, esfoliantes e ácidos podem enfraquecer a barreira da pele e aumentar a irritação. Uma boa rotina não precisa ser longa, cara ou complicada. Ela precisa ser adequada à sua pele e possível de manter.</p>
+      </li>
+      <li data-q="Quando as espinhas melhoram, ficam manchas ou cicatrizes na pele?" data-resumo="Manchas ou cicatrizes depois das espinhas">
+        <p>Manchas escuras, marcas avermelhadas e cicatrizes são diferentes entre si, e cada uma pede um cuidado específico. Controlar a acne ativa é um passo importante para evitar novas cicatrizes.</p>
+      </li>
+    </ol>
+</template>
+
+<script>
+/* Diagnóstico rápido */
+(function () {
+  var dq = document.getElementById('dq');
+  var tpl = document.getElementById('dq-data');
+  if (!dq || !tpl) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var card = dq.querySelector('.dq-card');
+  var body = $('dq-body');
+  var backBtn = $('dq-back');
+  var restartBtn = $('dq-restart');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var questions = [].map.call(tpl.content.querySelectorAll('li'), function (li) {
+    return { q: li.getAttribute('data-q'), resumo: li.getAttribute('data-resumo'), exp: li.innerHTML };
+  });
+  var N = questions.length;
+  var screens = {};
+  [].forEach.call(dq.querySelectorAll('.dq-screen'), function (s) { screens[s.getAttribute('data-screen')] = s; });
+  var dots = [];
+  for (var d = 0; d < N; d++) { var el = document.createElement('i'); $('dq-dots').appendChild(el); dots.push(el); }
+  var stack = [], answers = [], lastFocus = null, busy = false, closeTimer = null;
+
+  function track(name, data) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, data || {}); } catch (e) {}
+  }
+  function top() { return stack[stack.length - 1]; }
+  function nextFrom(i) { return i + 1 < N ? { name: 'q', i: i + 1 } : { name: 'final' }; }
+
+  function fillQuestion(i) {
+    $('dq-count').textContent = 'Pergunta ' + (i + 1) + ' de ' + N;
+    $('dq-question').textContent = questions[i].q;
+    [].forEach.call(screens.q.querySelectorAll('.dq-choice'), function (b) {
+      b.classList.remove('is-picked');
+      b.classList.toggle('was-picked', answers[i] === b.getAttribute('data-dq'));
+    });
+  }
+  function fillExp(i) {
+    $('dq-exp-count').textContent = 'Pergunta ' + (i + 1) + ' de ' + N;
+    $('dq-exp-question').textContent = questions[i].q;
+    $('dq-explanation').innerHTML = questions[i].exp;
+    $('dq-continue').textContent = (i === N - 1) ? 'Ver meu resumo →' : 'Próxima pergunta →';
+  }
+  function countUp(el, to) {
+    if (reduce || to === 0) { el.textContent = to; return; }
+    var t0 = null, dur = 600;
+    function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / dur);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function fillFinal() {
+    var yes = [];
+    for (var k = 0; k < N; k++) if (answers[k] === 'sim') yes.push(k);
+    var box = $('dq-summary');
+    box.innerHTML = '';
+    if (!yes.length) {
+      var p0 = document.createElement('p');
+      p0.textContent = 'Pelas suas respostas, nenhum desses pontos aparece agora. Se algo mudar na sua pele, ou se você tiver qualquer dúvida, uma conversa com a dermatologista pode ajudar.';
+      box.appendChild(p0);
+    } else {
+      var score = document.createElement('p');
+      score.className = 'dq-score';
+      score.innerHTML = '<b>0</b><span>de ' + N + ' respostas "Sim"</span>';
+      box.appendChild(score);
+      var p = document.createElement('p');
+      p.textContent = 'Você respondeu "Sim" a ' + yes.length + ' de ' + N + ' perguntas. Estes são os pontos que você marcou:';
+      box.appendChild(p);
+      var ul = document.createElement('ul');
+      ul.className = 'dq-list';
+      yes.forEach(function (i, n) {
+        var li = document.createElement('li');
+        li.style.setProperty('--i', n);
+        li.textContent = questions[i].resumo;
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+      countUp(score.querySelector('b'), yes.length);
+    }
+    track('dq_complete', { dq_yes: yes.length });
+  }
+  function render(state, dir) {
+    if (state.name === 'q') fillQuestion(state.i);
+    if (state.name === 'exp') fillExp(state.i);
+    if (state.name === 'final') fillFinal();
+    Object.keys(screens).forEach(function (k) {
+      var s = screens[k], on = k === state.name;
+      s.hidden = !on;
+      s.classList.remove('in-fwd', 'in-back');
+      if (on && dir && !reduce) { void s.offsetWidth; s.classList.add(dir === 'back' ? 'in-back' : 'in-fwd'); }
+    });
+    var answered = state.name === 'final' ? N : state.name === 'intro' ? 0 : (state.name === 'exp' ? state.i + 1 : state.i);
+    dots.forEach(function (dot, k) {
+      dot.classList.toggle('is-done', k < answered);
+      dot.classList.toggle('is-current', state.name === 'q' && k === state.i);
+    });
+    backBtn.classList.toggle('is-hidden', stack.length <= 1);
+    restartBtn.classList.toggle('is-hidden', state.name !== 'final');
+    body.scrollTop = 0;
+    var f = screens[state.name].querySelector('[data-autofocus]') || screens[state.name].querySelector('button, a[href]');
+    if (f) f.focus({ preventScroll: true });
+  }
+  function go(state) { stack.push(state); render(state, 'fwd'); }
+  function goBack() { if (stack.length > 1) { stack.pop(); render(top(), 'back'); } }
+
+  function answer(btn) {
+    var st = top();
+    if (busy || !st || st.name !== 'q') return;
+    var a = btn.getAttribute('data-dq');
+    answers[st.i] = a;
+    btn.classList.remove('was-picked');
+    btn.classList.add('is-picked');
+    if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+    track('dq_answer', { dq_question: st.i + 1, dq_answer: a });
+    busy = true;
+    setTimeout(function () { busy = false; go(a === 'sim' ? { name: 'exp', i: st.i } : nextFrom(st.i)); }, reduce ? 0 : 240);
+  }
+  function open() {
+    clearTimeout(closeTimer);
+    lastFocus = document.activeElement;
+    stack = []; answers = []; busy = false;
+    dq.hidden = false;
+    document.documentElement.classList.add('dq-lock');
+    go({ name: 'intro' });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { dq.classList.add('is-open'); }); });
+    track('dq_open', {});
+  }
+  function close() {
+    dq.classList.remove('is-open');
+    document.documentElement.classList.remove('dq-lock');
+    closeTimer = setTimeout(function () { dq.hidden = true; }, reduce ? 0 : 320);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  [].forEach.call(document.querySelectorAll('.js-dq-open'), function (b) { b.addEventListener('click', open); });
+
+  dq.addEventListener('click', function (e) {
+    if (e.target === dq) { close(); return; }
+    var b = e.target.closest('[data-dq]');
+    if (!b) return;
+    var a = b.getAttribute('data-dq');
+    if (a === 'start') { go({ name: 'q', i: 0 }); track('dq_start', {}); }
+    else if (a === 'restart') { answers = []; stack = []; go({ name: 'q', i: 0 }); track('dq_restart', {}); }
+    else if (a === 'sim' || a === 'nao') answer(b);
+    else if (a === 'continue') go(nextFrom(top().i));
+    else if (a === 'back') goBack();
+    else if (a === 'close') close();
+  });
+
+  dq.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key === 'Tab') {
+      var f = [].filter.call(card.querySelectorAll('button, a[href]'), function (el) {
+        return el.offsetParent !== null && !el.disabled && !el.classList.contains('is-hidden');
+      });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !card.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      return;
+    }
+    var st = top();
+    if (st && st.name === 'q' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      var k = e.key.toLowerCase();
+      if (k === 's' || k === 'n') { e.preventDefault(); answer(screens.q.querySelector('[data-dq="' + (k === 's' ? 'sim' : 'nao') + '"]')); }
+    }
+  });
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-unit]');
+    if (a) track('whatsapp_click', { unit: a.getAttribute('data-unit'), origin: a.getAttribute('data-origin') });
+  });
+})();
+</script>
