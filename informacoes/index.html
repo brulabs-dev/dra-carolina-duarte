@@ -195,6 +195,10 @@ description: Orientações sobre dermatologia clínica, estética e cirúrgica p
                   {% endfor %}
                 </div>
 
+                {% if item.slug == 'acne-mulher-adulta' %}
+                  {% include quiz-acne-cta.html %}
+                {% endif %}
+
                 <div class="info-care-note">
                   <strong>Antes de decidir um tratamento</strong>
                   <span>Cada pele tem histórico, rotina, sensibilidade e riscos próprios. A consulta serve para transformar informação em um plano seguro para você.</span>
@@ -389,3 +393,5 @@ description: Orientações sobre dermatologia clínica, estética e cirúrgica p
     }
   });
 </script>
+
+{% include quiz-acne.html %}

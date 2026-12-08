@@ -1,0 +1,24 @@
+{%- comment -%}
+  Chamada para o diagnóstico rápido de acne. A página também precisa incluir quiz-acne.html (o modal).
+  Parâmetros opcionais:
+    include.guide = false  → esconde o link "Ler o guia completo"
+{%- endcomment -%}
+<div class="quiz-cta reveal">
+  <figure class="quiz-cta__media">
+    <img src="{{ '/assets/img/acne/acnem-2.webp' | relative_url }}" alt="Pele do rosto de uma mulher adulta com lesões de acne" width="1200" height="1799" loading="lazy" decoding="async">
+  </figure>
+  <div class="quiz-cta__copy">
+    <span class="info-eyebrow">Diagnóstico rápido · Acne da mulher adulta</span>
+    <h2 class="quiz-cta__title">Acne depois dos 25? <em>Veja o que se aplica a você.</em></h2>
+    <p>7 perguntas de sim ou não, com uma explicação curta para cada resposta. Menos de 1 minuto, sem cadastro.</p>
+    <div class="quiz-cta__actions">
+      <button type="button" class="btn btn--primary js-dq-open" aria-haspopup="dialog" aria-controls="dq">
+        Fazer o diagnóstico rápido
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      {% unless include.guide == false %}
+      <a class="quiz-cta__link" href="{{ '/acne-mulher-adulta-florianopolis/' | relative_url }}">Ler o guia completo</a>
+      {% endunless %}
+    </div>
+  </div>
+</div>
